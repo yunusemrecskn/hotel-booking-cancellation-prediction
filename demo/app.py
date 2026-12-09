@@ -23,6 +23,8 @@ MODEL_FILES = {
     "Decision Tree (tuned)": "decision_tree_tuned.joblib",
     "KNN (tuned)": "knn_tuned.joblib",
 }
+# Only offer the models that exist (the large KNN / Random Forest files may be missing until notebooks 03 and 05 are run)
+MODEL_FILES = {k: v for k, v in MODEL_FILES.items() if (ROOT / "models" / v).exists()}
 PREPROCESSOR = joblib.load(ROOT / "models" / "preprocessor.joblib")
 
 # Fields shown in the form: (column, label, widget type, options/default)
